@@ -28,5 +28,5 @@ Follow `CLAUDE.md`. Everything inline in `public/index.html`, no build step and 
 ## 4. Ship it
 
 - Commit with a clear message and push to `main`. Workers Builds deploys it. Never run `wrangler deploy`.
-- Give Casey the live address: the Worker name followed by `.caseymhudetz.workers.dev`. Say that the first build takes a minute or two.
+- Give Casey the live address: the Worker name followed by `.hudetz.workers.dev`. Say that the first build takes a minute or two.
 - Offer to draft the entry for the index page in the `lakeview-labs` repo.

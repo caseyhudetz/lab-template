@@ -14,5 +14,12 @@ Do step 2 before step 3. Connecting Cloudflare first makes the first build fail,
 
 The address follows the repo name. A repo called `ward-44-trash` lands at `ward-44-trash.caseymhudetz.workers.dev`.
 
+## The design system
+`design/lakeview.css` is the shared look for every Lakeview app: colors, type, spacing, header, footer, buttons, fields, cards, sheets and map styles. New apps made from this template already have it.
+
+Each app carries its own copy inside its one HTML file, so nothing breaks if another site is down. To change the look everywhere:
+1. Edit `design/lakeview.css` here.
+2. Run `node design/sync.mjs` with the path to each app's page, for example `node design/sync.mjs ../rats/index.html ../scoot/public/index.html`. In Claude, ask it to "sync the Lakeview design system" and name the apps.
+
 ## How it works
 Single standalone `public/index.html`, no backend. Deployed to Cloudflare Workers as static assets. Every push to `main` deploys automatically.

@@ -2,7 +2,7 @@
 
 One sentence about what this does. Second sentence about who it is for.
 
-Part of [Lakeview Labs](https://lakeview-labs.caseymhudetz.workers.dev).
+Part of [Lakeview Labs](https://lakeview-labs.hudetz.workers.dev).
 
 ## Starting a new app from this template
 1. On github.com open `caseyhudetz/lab-template`, choose **Use this template**, then **Create a new repository**. Make it public and name it in lowercase with dashes, like `ward-44-trash`. That name becomes the web address, and Cloudflare rejects anything else.
@@ -12,7 +12,7 @@ Part of [Lakeview Labs](https://lakeview-labs.caseymhudetz.workers.dev).
 
 Do step 2 before step 3. Connecting Cloudflare first makes the first build fail, because the placeholder name in `wrangler.jsonc` is not a legal Worker name.
 
-The address follows the repo name. A repo called `ward-44-trash` lands at `ward-44-trash.caseymhudetz.workers.dev`.
+The address follows the repo name. A repo called `ward-44-trash` lands at `ward-44-trash.hudetz.workers.dev`.
 
 ## The design system
 `design/lakeview.css` is the shared look for every Lakeview app: colors, type, spacing, header, footer, buttons, fields, cards, sheets and map styles. New apps made from this template already have it.

@@ -23,7 +23,7 @@ If the app needs an API key or any other secret, stop and say so before writing 
 
 ## 3. Build it
 
-Follow `CLAUDE.md`. Everything inline in `public/index.html`, no build step and no packages. Lay it out for a 390px phone screen before anything else. Pick a palette and typeface that suit this particular app.
+Follow `CLAUDE.md`. Everything inline in `public/index.html`, no build step and no packages. Lay it out for a 390px phone screen before anything else. Use the Lakeview design system already in the page: keep the shared block as it is, build with its `lv-` classes and variables and do not choose a new palette or typeface.
 
 ## 4. Ship it
 

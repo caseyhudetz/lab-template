@@ -26,7 +26,7 @@ Every app uses the Lakeview design system, so they read as one family. Do not pi
 - `--hot` is the app's accent, for the primary action and live markers. Selected controls are `--ink`. `--alert` is for errors, late and missing, and is the same in every app.
 - Data runs `--data-1` (high), `--data-2`, `--data-3` (low), always with a key. Maps the app draws itself use the `--map-` colors.
 - Big Shoulders Display for names, titles and big numbers. Public Sans for everything people read. IBM Plex Mono for counts, dates and IDs only.
-- Every map app follows one order: name and share button, one plain question, address search with a locate button, map with its key underneath, one big number, where it happens most, one main action, then details and links to the other apps. The classes are under "page layout" in `design/lakeview.css`. Controls that change the map, like a timeline, sit right under the key.
+- Every map app follows one order: name and share button, one plain question, address search with a locate button, map with its key underneath, one big number, where it happens most, one main action, then details and links to the other apps. The classes are under "page layout" in `design/lakeview.css`. Controls that change the map, like a timeline, sit right under the key. Address search, locate and share come from `design/lakeview.js`: put `/* lakeview-js:start */ /* lakeview-js:end */` in the page's script, run the sync, then call `lvPage`.
 - Light only. Rounded corners. One shadow, for things that float.
 - Beyond its color, what makes an app its own is its data, its map and its one memorable idea.
 - If something is missing, add it to `design/lakeview.css` in `lab-template` first, then use it.

@@ -1,4 +1,4 @@
-/* lakeview:start v4
+/* lakeview:start v5
    The shared look for every Lakeview app. Source of truth:
    github.com/caseyhudetz/lab-template/blob/main/design/lakeview.css
    Do not edit this copy. Change the source, then run design/sync.mjs. */
@@ -166,6 +166,53 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .leaflet-container .leaflet-popup-content-wrapper { border-radius: var(--radius-md); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
 .leaflet-container .leaflet-tooltip { border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); box-shadow: none; font: 500 12px/16px var(--font-body); }
 .leaflet-container .leaflet-tooltip::before { display: none; }
+
+/* page layout: the same order on every app.
+   lv-bar, then lv-page holding lv-ask (question + lv-find), lv-stage (map + lv-key),
+   lv-figure, lv-rows and lv-act, then lv-more and lv-foot with lv-apps.
+   One column on a phone. From 900px the map sits beside everything else. */
+.lv-page { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+.lv-ask, .lv-figure, .lv-top, .lv-act { padding: var(--space-4); }
+.lv-ask { display: grid; gap: var(--space-3); }
+.lv-find { position: relative; display: flex; gap: var(--space-2); }
+.lv-find .lv-field { flex: 1; min-width: 0; }
+.lv-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--edge);
+  border-radius: var(--radius-md); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.lv-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-say { margin: 0; font: 400 14px/20px var(--font-body); color: var(--alert); }
+.lv-say:empty { display: none; }
+.lv-key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding: var(--space-3) var(--space-4); font: 400 14px/20px var(--font-body); }
+.lv-key span { display: inline-flex; align-items: center; gap: 6px; }
+.lv-key i { width: 10px; height: 10px; border-radius: 50%; }
+.lv-figure { border-top: 1px solid var(--line); }
+.lv-figure__n { font: 800 56px/1 var(--font-display); color: var(--hot); }
+.lv-figure__l { font: 400 16px/1.35 var(--font-body); color: var(--dim); }
+.lv-h { margin: 0 0 var(--space-2); font: 800 24px/1.1 var(--font-display); }
+.lv-rows { margin: 0; padding: 0; list-style: none; }
+.lv-rows button {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  width: 100%; min-height: 48px; padding: var(--space-2) 0; border: 0; border-top: 1px solid var(--line);
+  background: none; font: 400 16px/1.35 var(--font-body); text-align: left; cursor: pointer;
+}
+.lv-rows b { font: 800 24px/1 var(--font-display); color: var(--hot); }
+.lv-act .lv-btn { width: 100%; }
+.lv-more { max-width: 1180px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.lv-more details { border-top: 1px solid var(--line); }
+.lv-more details:last-of-type { border-bottom: 1px solid var(--line); }
+.lv-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 56px; font: 600 16px/1.35 var(--font-body); cursor: pointer; list-style: none; }
+.lv-more summary::-webkit-details-marker { display: none; }
+.lv-more summary::after { content: "+"; font: 400 24px/1 var(--font-body); color: var(--dim); }
+.lv-more details[open] summary::after { content: "\2212"; }
+.lv-apps { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: 0; padding: 0; list-style: none; }
+.lv-apps a { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1 var(--font-body); }
+@media (min-width: 900px) {
+  .lv-page { grid-template-columns: 400px minmax(0, 1fr); grid-auto-rows: min-content; padding: var(--space-6) var(--space-4) 0; }
+  .lv-page > * { grid-column: 1; }
+  .lv-stage { grid-column: 2; grid-row: 1 / span 6; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; align-self: start; }
+}
 
 /* footer: where the data came from, then the link home */
 .lv-foot { padding: var(--space-4); border-top: 1px solid var(--line); color: var(--dim); font: 400 14px/20px var(--font-body); }
